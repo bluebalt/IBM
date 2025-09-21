@@ -1,0 +1,157 @@
+&domain_size
+L1 = 48.000d0
+L2 = 20.000d0
+L3 = 5.300d0
+/
+
+&mesh
+n1m = 1536
+n2m = 640
+n3m = 128
+/
+
+&grid_style
+pbc1 = .false.
+pbc2 = .false.
+pbc3 = .false.
+grid1 = 'uniform'
+grid2 = 'uniform'
+grid3 = 'h_stretched'
+gamma1 = 3.000d0
+gamma2 = 3.000d0
+gamma3 = 5.000d0
+H_base = 1.0
+n3cut  = 32
+/
+
+&MPI_procs
+np1 = 1
+np2 = 1
+np3 = 2
+/
+
+&cuda_thread
+thread_in_x = 8
+thread_in_y = 8
+thread_in_z = 4
+/
+
+&cuda_pascal_tdma_thread
+thread_in_x_pascal = 16
+thread_in_y_pascal = 16
+thread_in_fft_pascal = 32
+/
+
+&flow_style
+problem = 'UBL'
+/
+
+&momentum_eq
+momentum = .true.
+Nu = 1.47000d-05
+/
+
+&energy_eq
+energy = .true.
+Alpha = 2.00900d-05
+Buoyancy = .true.
+Beta     = 0.004d0
+Ground_T = 25.000d0
+/
+
+&species_eq
+Species = .false.
+Nps = 1
+Diffusivity = 2.57700d-04
+q_species = 1.000d0
+/
+
+&non_dimensional_form
+non_dimensional = .true.
+Re = 5470.000d0
+Pr = 0.710d0
+Ri = -0.040d0
+Sc = 1.000d0
+/
+
+&time_setting
+timestepmax = 100
+tStart = 0.0000d
+dtStart = 0.05d0
+CFL_option = 1
+maxCFL = 1.000d0
+/
+
+&turbulence
+vper   = 0.300000
+/
+
+&les
+les_model = 'Const-Vreman'
+Cs = 0.12d0
+Pr_t = 0.70d0
+Sc_t = 1.000d0
+/
+
+&IBM
+ib_model = 1
+geometry_name = 'AIJ_CaseL'
+ib_cell_check_plt = .false.
+dir_IBM = './pre_data/AIJ_CaseE/02_AIJ-caseE_new.plt'
+terr = .true.
+n3cut_terr = 20
+dir_IBM_terr = './pre_data/AIJ_CaseE/02_AIJ-caseE_new.plt'
+/
+
+&Poisson
+Poisson_model = 'FFT'
+/
+
+&Inflow
+Inflow_model = 'XSEM-CSV'
+sigma = 0.41d0
+eps   = 1.000d-05
+angle_COST = 90.000d0
+Uh_mean = 10.000d0
+dir_Inflow = './pre_data/AIJ_CaseL/'
+/
+
+&wall_function
+wall_model = 'OFF'
+kappa = 0.41d0
+E_coeff = 9.7d0
+Spalding_B = 5.5d0
+Beta_T = 3.83d0
+/
+
+&post_option
+print_start_step = 30000
+print_interval_step = 30000
+/
+
+&instantaneous
+instant2d = .true.
+instant3d = .true.
+stride_3D = 1
+division = 9
+monitor_stride = 10
+/
+
+&statistics
+stat_1d = .true.
+stat_2d = .true.
+stat_3d = .false.
+/
+
+&fileout
+ContinueFilein = .false.
+ContinueFileout = .true.
+/
+
+&directories
+dir_cont_filein = './output_AIJ_CaseL_H32/1_continue/'
+dir_cont_fileout = './output_AIJ_CaseL_H32/1_continue/'
+dir_instantfield = './output_AIJ_CaseL_H32/2_instantfield/'
+dir_statistics = './output_AIJ_CaseL_H32/3_statistics/'
+dir_surrogate = './output_AIJ_CaseL_H32/4_surrogate/'
+/

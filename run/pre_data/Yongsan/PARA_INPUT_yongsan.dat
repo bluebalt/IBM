@@ -1,0 +1,141 @@
+&domain_size
+L1 = 2560.0d0
+L2 = 2560.0d0
+L3 = 256.0d0
+/
+
+&mesh
+n1m = 640
+n2m = 640
+n3m = 64
+/
+
+&grid_style
+pbc1 = .true.
+pbc2 = .true.
+pbc3 = .false.
+uniform1 = 1
+uniform2 = 1
+uniform3 = 1
+gamma1 = 3.0d0
+gamma2 = 3.0d0
+gamma3 = 5.0d0
+H_base = 1.0
+n3cut  = 8
+/
+
+&MPI_procs
+np1 = 1
+np2 = 1
+np3 = 1
+/
+
+&cuda_thread
+thread_in_x = 8
+thread_in_y = 8
+thread_in_z = 4
+/
+
+&cuda_pascal_tdma_thread
+thread_in_x_pascal = 16
+thread_in_y_pascal = 16
+thread_in_fft_pascal = 32
+/
+
+&flow_style
+problem = 2
+/
+
+&momentum_eq
+momentum = .true.
+Nu = 1.470d-5
+/
+
+&energy_eq
+energy = .true.
+Alpha = 2.009d-5
+Buoyancy = .false.
+Beta     = 3.690d-3
+Ground_T = 25.0d0
+/
+
+&species_eq
+Species = .false.
+Nps = 1
+Diffusivity = 2.577d-4
+q_species = 1.0d0
+/
+
+&non_dimensional_form
+non_dimensional = .false.
+Re = 5470.0d0
+Pr = 0.7d0
+Ri = -0.04d0
+Sc = 1.0d0
+/
+
+&time_setting
+timestepmax = 100
+tStart = 0.0d0
+dtStart = 5.0d-2
+CFL_option = 1
+maxCFL = 1.0d0
+/
+
+&turbulence
+vper   = 0.300000
+/
+
+&les
+les_model = 2
+Cs = 0.12d0
+Pr_t = 0.7d0
+Sc_t = 1.0d0
+/
+
+&IBM
+ib_model = 1
+geometry_name = 'Arbitary'
+/
+
+&Poisson
+Poisson_model = 1
+/
+
+&Inflow
+Inflow_model = 2
+sigma = 15.0
+eps   = 1d-5
+angle_COST = 90.0d0
+Uh_mean = 10d0
+/
+
+&wall_function
+wall_model = .false.
+kappa = 0.41d0
+E_coeff = 9.7d0
+Spalding_B = 5.5d0
+Beta_T = 3.83d0
+/
+
+&statistics
+out3d = .false.
+division = 9
+stride_3D = 2
+monitor_stride = 10
+/
+
+&post_option
+ContinueFilein = .false.
+ContinueFileout = .false.
+print_start_step = 100
+print_interval_step = 100
+/
+
+&directories
+dir_cont_filein = './data/1_continue/MPI_IO/'
+dir_cont_fileout = './data/1_continue/'
+dir_instantfield = './data/2_instantfield/'
+dir_statistics = './data/3_statistics/'
+dir_SEM = './AIJ_CaseL/'
+/
